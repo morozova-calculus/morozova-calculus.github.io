@@ -213,13 +213,13 @@ window.TICKETS.push({
           $$U_\delta(x_0) = (x_0 - \delta;\; x_0 + \delta) = \{x : |x - x_0| < \delta\};$$
         </li>
         <li><strong>проколотая $\delta$-окрестность точки $x_0$:</strong>
-          $$\tilde{U}_\delta(x_0) = \{x : 0 < |x - x_0| < \delta\};$$
+          $$\mathring{U}_\delta(x_0) = \{x : 0 < |x - x_0| < \delta\};$$
         </li>
         <li><strong>$M$-окрестность бесконечности:</strong>
           $$U_M(\infty) = \{x : |x| > M\}.$$
         </li>
       </ul>
-      <p>Функция $f(x)$ называется <strong>локально ограниченной</strong> в точке $x_0$, если $\exists M > 0,\; \delta > 0 : \forall x \in \tilde{U}_\delta(x_0)\; |f(x)| < M$.</p>
+      <p>Функция $f(x)$ называется <strong>локально ограниченной</strong> в точке $x_0$, если $\exists M > 0,\; \delta > 0 : \forall x \in \mathring{U}_\delta(x_0)\; |f(x)| < M$.</p>
     </div>
 
     <h2>Бесконечно малые и бесконечно большие функции</h2>
@@ -227,10 +227,10 @@ window.TICKETS.push({
       <span class="block-label">Определения б.м. и б.б. функций</span>
       <ul>
         <li>Функция $\alpha(x)$ называется <strong>бесконечно малой (б.м.)</strong> при $x \to x_0$, если
-          $$\forall \varepsilon > 0\; \exists \delta(\varepsilon) > 0 : \forall x \in \tilde{U}_\delta(x_0)\; |\alpha(x)| < \varepsilon \qquad \left(\text{то есть } \lim_{x \to x_0} \alpha(x) = 0\right).$$
+          $$\forall \varepsilon > 0\; \exists \delta(\varepsilon) > 0 : \forall x \in \mathring{U}_\delta(x_0)\; |\alpha(x)| < \varepsilon \qquad \left(\text{то есть } \lim_{x \to x_0} \alpha(x) = 0\right).$$
         </li>
         <li>Функция $F(x)$ называется <strong>бесконечно большой (б.б.)</strong> при $x \to x_0$, если
-          $$\forall N > 0\; \exists \delta(N) > 0 : \forall x \in \tilde{U}_\delta(x_0)\; |F(x)| > N.$$
+          $$\forall N > 0\; \exists \delta(N) > 0 : \forall x \in \mathring{U}_\delta(x_0)\; |F(x)| > N.$$
         </li>
       </ul>
     </div>
@@ -248,10 +248,10 @@ window.TICKETS.push({
         <p>Докажем для суммы двух б.м. $\alpha_1(x) + \alpha_2(x)$ (для разности $\alpha_1(x) - \alpha_2(x)$ рассуждение отличается только знаком между слагаемыми, так как $|\alpha_1(x) - \alpha_2(x)| \le |\alpha_1(x)| + |\alpha_2(x)|$).</p>
         <p>Возьмём произвольное $\varepsilon > 0$ и положим $\varepsilon_1 = \dfrac{\varepsilon}{2} > 0$. По определению б.м. найдутся $\delta_1 > 0$ и $\delta_2 > 0$ такие, что:</p>
         <ul>
-          <li>$|\alpha_1(x)| < \dfrac{\varepsilon}{2}$ для всех $x \in \tilde{U}_{\delta_1}(x_0)$;</li>
-          <li>$|\alpha_2(x)| < \dfrac{\varepsilon}{2}$ для всех $x \in \tilde{U}_{\delta_2}(x_0)$.</li>
+          <li>$|\alpha_1(x)| < \dfrac{\varepsilon}{2}$ для всех $x \in \mathring{U}_{\delta_1}(x_0)$;</li>
+          <li>$|\alpha_2(x)| < \dfrac{\varepsilon}{2}$ для всех $x \in \mathring{U}_{\delta_2}(x_0)$.</li>
         </ul>
-        <p>Положим $\delta = \min(\delta_1, \delta_2) > 0$. Тогда для всех $x \in \tilde{U}_\delta(x_0)$ выполняются оба неравенства одновременно, и по неравенству треугольника имеем:</p>
+        <p>Положим $\delta = \min(\delta_1, \delta_2) > 0$. Тогда для всех $x \in \mathring{U}_\delta(x_0)$ выполняются оба неравенства одновременно, и по неравенству треугольника имеем:</p>
         $$|\alpha_1(x) + \alpha_2(x)| \le |\alpha_1(x)| + |\alpha_2(x)| < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.$$
         <p>Для суммы $k$ бесконечно малых $\alpha_1(x) + \dots + \alpha_k(x)$ берём $\varepsilon_1 = \dfrac{\varepsilon}{k}$ и $\delta = \min(\delta_1, \dots, \delta_k)$, тогда $|\alpha_1(x) + \dots + \alpha_k(x)| \le |\alpha_1(x)| + \dots + |\alpha_k(x)| < k \cdot \dfrac{\varepsilon}{k} = \varepsilon$. Следовательно, алгебраическая сумма конечного числа б.м. есть б.м., ч.т.д.</p>
       </div>
@@ -265,9 +265,9 @@ window.TICKETS.push({
     <details class="proof">
       <summary>Доказательство свойства 2</summary>
       <div class="proof-body">
-        <p>Так как $f(x)$ локально ограничена в точке $x_0$, существуют $M > 0$ и $\delta_1 > 0$ такие, что $|f(x)| < M$ для всех $x \in \tilde{U}_{\delta_1}(x_0)$.</p>
-        <p>Для любого $\varepsilon > 0$ возьмём $\varepsilon_1 = \dfrac{\varepsilon}{M} > 0$. Так как $\alpha(x)$ — б.м. при $x \to x_0$, существует $\delta_2 > 0$ такое, что $|\alpha(x)| < \dfrac{\varepsilon}{M}$ для всех $x \in \tilde{U}_{\delta_2}(x_0)$.</p>
-        <p>Положим $\delta = \min(\delta_1, \delta_2) > 0$. Тогда для всех $x \in \tilde{U}_\delta(x_0)$ выполняются оба неравенства, и получаем:</p>
+        <p>Так как $f(x)$ локально ограничена в точке $x_0$, существуют $M > 0$ и $\delta_1 > 0$ такие, что $|f(x)| < M$ для всех $x \in \mathring{U}_{\delta_1}(x_0)$.</p>
+        <p>Для любого $\varepsilon > 0$ возьмём $\varepsilon_1 = \dfrac{\varepsilon}{M} > 0$. Так как $\alpha(x)$ — б.м. при $x \to x_0$, существует $\delta_2 > 0$ такое, что $|\alpha(x)| < \dfrac{\varepsilon}{M}$ для всех $x \in \mathring{U}_{\delta_2}(x_0)$.</p>
+        <p>Положим $\delta = \min(\delta_1, \delta_2) > 0$. Тогда для всех $x \in \mathring{U}_\delta(x_0)$ выполняются оба неравенства, и получаем:</p>
         $$|f(x)\alpha(x)| = |f(x)| \cdot |\alpha(x)| < M \cdot \frac{\varepsilon}{M} = \varepsilon.$$
         <p>Следовательно, $f(x)\alpha(x)$ — б.м. при $x \to x_0$, ч.т.д.</p>
       </div>
@@ -282,7 +282,7 @@ window.TICKETS.push({
       <summary>Обоснование следствия</summary>
       <div class="proof-body">
         <p>Константа $C$ ограничена на всей области ($|C| < |C| + 1$), поэтому по свойству 2 произведение $C \cdot \alpha(x)$ есть б.м.</p>
-        <p>Всякая б.м. $\alpha_1(x)$ локально ограничена в точке $x_0$: взяв в определении б.м. $\varepsilon = 1$, найдём $\delta_1 > 0$ такое, что $|\alpha_1(x)| < 1$ для всех $x \in \tilde{U}_{\delta_1}(x_0)$. Тогда по свойству 2 произведение $\alpha_1(x)\alpha_2(x)$ есть б.м. Повторно применяя это утверждение, получаем, что произведение любого конечного числа б.м. есть б.м., ч.т.д.</p>
+        <p>Всякая б.м. $\alpha_1(x)$ локально ограничена в точке $x_0$: взяв в определении б.м. $\varepsilon = 1$, найдём $\delta_1 > 0$ такое, что $|\alpha_1(x)| < 1$ для всех $x \in \mathring{U}_{\delta_1}(x_0)$. Тогда по свойству 2 произведение $\alpha_1(x)\alpha_2(x)$ есть б.м. Повторно применяя это утверждение, получаем, что произведение любого конечного числа б.м. есть б.м., ч.т.д.</p>
       </div>
     </details>
 
@@ -294,10 +294,10 @@ window.TICKETS.push({
     <details class="proof">
       <summary>Доказательство свойства 4</summary>
       <div class="proof-body">
-        <p><strong>Прямое утверждение:</strong> пусть $\alpha(x) \ne 0$ — б.м. при $x \to x_0$. Для любого $N > 0$ положим $\varepsilon = \dfrac{1}{N} > 0$. По определению б.м. найдётся $\delta > 0$ такое, что для всех $x \in \tilde{U}_\delta(x_0)$ выполняется $0 < |\alpha(x)| < \varepsilon = \dfrac{1}{N}$. Переходя к обратным величинам, получаем:</p>
+        <p><strong>Прямое утверждение:</strong> пусть $\alpha(x) \ne 0$ — б.м. при $x \to x_0$. Для любого $N > 0$ положим $\varepsilon = \dfrac{1}{N} > 0$. По определению б.м. найдётся $\delta > 0$ такое, что для всех $x \in \mathring{U}_\delta(x_0)$ выполняется $0 < |\alpha(x)| < \varepsilon = \dfrac{1}{N}$. Переходя к обратным величинам, получаем:</p>
         $$\left|\frac{1}{\alpha(x)}\right| = \frac{1}{|\alpha(x)|} > \frac{1}{\varepsilon} = N.$$
         <p>Следовательно, $\dfrac{1}{\alpha(x)}$ — б.б. при $x \to x_0$.</p>
-        <p><strong>Обратное утверждение:</strong> пусть $F(x)$ — б.б. при $x \to x_0$. Для любого $\varepsilon > 0$ положим $N = \dfrac{1}{\varepsilon} > 0$. По определению б.б. найдётся $\delta > 0$ такое, что для всех $x \in \tilde{U}_\delta(x_0)$ выполняется $|F(x)| > N = \dfrac{1}{\varepsilon} > 0$. Переходя к обратным величинам, получаем:</p>
+        <p><strong>Обратное утверждение:</strong> пусть $F(x)$ — б.б. при $x \to x_0$. Для любого $\varepsilon > 0$ положим $N = \dfrac{1}{\varepsilon} > 0$. По определению б.б. найдётся $\delta > 0$ такое, что для всех $x \in \mathring{U}_\delta(x_0)$ выполняется $|F(x)| > N = \dfrac{1}{\varepsilon} > 0$. Переходя к обратным величинам, получаем:</p>
         $$\left|\frac{1}{F(x)}\right| = \frac{1}{|F(x)|} < \frac{1}{N} = \varepsilon.$$
         <p>Следовательно, $\dfrac{1}{F(x)}$ — б.м. при $x \to x_0$, ч.т.д.</p>
       </div>
@@ -313,8 +313,8 @@ window.TICKETS.push({
     <h2>Два определения предела функции</h2>
     <div class="block block-def">
       <span class="block-label">Определение 1 (по Коши, на языке «$\varepsilon$-$\delta$»)</span>
-      <p>Число $A$ называется <strong>пределом функции</strong> $y = f(x)$ в точке $x_0$ ($\lim_{x \to x_0} f(x) = A$), если для любого сколь угодно малого $\varepsilon > 0$ существует $\delta(\varepsilon) > 0$ такое, что для всех $x \in \tilde{U}_\delta(x_0) \cap X$ (то есть $0 < |x - x_0| < \delta$) выполняется неравенство $|f(x) - A| < \varepsilon$:</p>
-      $$\lim_{x \to x_0} f(x) = A \iff \forall \varepsilon > 0\; \exists \delta(\varepsilon) > 0 : \forall x \in \tilde{U}_\delta(x_0) \cap X \;\; |f(x) - A| < \varepsilon.$$
+      <p>Число $A$ называется <strong>пределом функции</strong> $y = f(x)$ в точке $x_0$ ($\lim_{x \to x_0} f(x) = A$), если для любого сколь угодно малого $\varepsilon > 0$ существует $\delta(\varepsilon) > 0$ такое, что для всех $x \in \mathring{U}_\delta(x_0) \cap X$ (то есть $0 < |x - x_0| < \delta$) выполняется неравенство $|f(x) - A| < \varepsilon$:</p>
+      $$\lim_{x \to x_0} f(x) = A \iff \forall \varepsilon > 0\; \exists \delta(\varepsilon) > 0 : \forall x \in \mathring{U}_\delta(x_0) \cap X \;\; |f(x) - A| < \varepsilon.$$
     </div>
 
     <div class="block block-def">
@@ -363,7 +363,7 @@ window.TICKETS.push({
         <text x="225" y="200" fill="var(--text-muted)" font-size="11">x₀+δ</text>
         <text x="305" y="34" fill="var(--accent)" font-size="12">y = f(x)</text>
       </svg>
-      <div class="svg-caption">Геометрический смысл определения по Коши: для всех $x \in \tilde{U}_\delta(x_0)$ график лежит в полосе $(A - \varepsilon;\; A + \varepsilon)$</div>
+      <div class="svg-caption">Геометрический смысл определения по Коши: для всех $x \in \mathring{U}_\delta(x_0)$ график лежит в полосе $(A - \varepsilon;\; A + \varepsilon)$</div>
     </div>
 
     <h2>Односторонние пределы</h2>
@@ -399,10 +399,10 @@ window.TICKETS.push({
       <span class="block-label">Основные свойства предела функции</span>
       <ol>
         <li><strong>Единственность предела:</strong> функция в точке $x_0$ не может иметь двух различных пределов.</li>
-        <li><strong>Локальная ограниченность:</strong> если функция имеет конечный предел в точке $x_0$, то она ограничена в некоторой проколотой окрестности $\tilde{U}_\delta(x_0)$.</li>
-        <li><strong>Сохранение знака (отделимость от нуля):</strong> если $A \ne 0$, то существует $\tilde{U}_\delta(x_0)$, в которой функция $f(x)$ сохраняет знак числа $A$ (более того, $|f(x)| > \dfrac{|A|}{2}$).</li>
-        <li><strong>Предельный переход в неравенствах:</strong> если в $\tilde{U}_\delta(x_0)$ выполняется $f(x) \le g(x)$ и существуют конечные пределы $\lim_{x \to x_0} f(x) = A$ и $\lim_{x \to x_0} g(x) = B$, то $A \le B$.</li>
-        <li><strong>Теорема о пределе промежуточной функции («о двух милиционерах»):</strong> если в $\tilde{U}_\delta(x_0)$ выполняется $\varphi(x) \le f(x) \le \psi(x)$ и $\lim_{x \to x_0} \varphi(x) = \lim_{x \to x_0} \psi(x) = A$, то существует $\lim_{x \to x_0} f(x) = A$.</li>
+        <li><strong>Локальная ограниченность:</strong> если функция имеет конечный предел в точке $x_0$, то она ограничена в некоторой проколотой окрестности $\mathring{U}_\delta(x_0)$.</li>
+        <li><strong>Сохранение знака (отделимость от нуля):</strong> если $A \ne 0$, то существует $\mathring{U}_\delta(x_0)$, в которой функция $f(x)$ сохраняет знак числа $A$ (более того, $|f(x)| > \dfrac{|A|}{2}$).</li>
+        <li><strong>Предельный переход в неравенствах:</strong> если в $\mathring{U}_\delta(x_0)$ выполняется $f(x) \le g(x)$ и существуют конечные пределы $\lim_{x \to x_0} f(x) = A$ и $\lim_{x \to x_0} g(x) = B$, то $A \le B$.</li>
+        <li><strong>Теорема о пределе промежуточной функции («о двух милиционерах»):</strong> если в $\mathring{U}_\delta(x_0)$ выполняется $\varphi(x) \le f(x) \le \psi(x)$ и $\lim_{x \to x_0} \varphi(x) = \lim_{x \to x_0} \psi(x) = A$, то существует $\lim_{x \to x_0} f(x) = A$.</li>
         <li><strong>Связь предела с бесконечно малой:</strong>
           $$\lim_{x \to x_0} f(x) = A \iff f(x) = A + \alpha(x),$$
           где $\alpha(x)$ — бесконечно малая при $x \to x_0$.
