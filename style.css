@@ -1,0 +1,640 @@
+:root {
+  --bg: #141619;
+  --bg-elevated: #1b1e23;
+  --bg-subtle: #181b20;
+  --bg-hover: #22262d;
+  --border: #2a2f38;
+  --border-strong: #3a414e;
+  --text: #e6e8ec;
+  --text-muted: #9aa2b1;
+  --accent: #7aa2f7;
+  --accent-soft: rgba(122, 162, 247, 0.12);
+  --accent-border: rgba(122, 162, 247, 0.45);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+/* Шапка главного экрана */
+.page-header {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.site-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.progress-counter {
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Вкладки разделов */
+.section-tabs {
+  display: flex;
+  gap: 4px;
+  margin: -4px 0 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-tab {
+  flex-shrink: 0;
+  padding: 9px 14px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.12s ease, border-color 0.12s ease;
+}
+
+.section-tab:hover,
+.section-tab:focus-visible {
+  color: var(--text);
+  outline: none;
+}
+
+.section-tab.is-active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* Подвкладки внутри семестра */
+.sub-tabs {
+  display: inline-flex;
+  margin: 0 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-elevated);
+}
+
+.sub-tab {
+  padding: 7px 14px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.sub-tab:first-child {
+  border-radius: 5px 0 0 5px;
+}
+
+.sub-tab:last-child {
+  border-radius: 0 5px 5px 0;
+}
+
+.sub-tab + .sub-tab {
+  border-left: 1px solid var(--border);
+}
+
+.sub-tab:hover:not(.is-active) {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.sub-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.sub-tab.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Заглушки разделов */
+.placeholder {
+  margin: 8px 0;
+  padding: 40px 20px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.placeholder-title {
+  margin-bottom: 6px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.placeholder p {
+  margin: 0;
+}
+
+/* Ссылка «Вернуться к билету» */
+.resume-bar {
+  margin-bottom: 16px;
+}
+
+.resume-link {
+  display: inline-block;
+  padding: 8px 12px;
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.94rem;
+}
+
+.resume-link:hover,
+.resume-link:focus-visible {
+  background: rgba(122, 162, 247, 0.2);
+  outline: none;
+}
+
+/* Поиск и фильтр */
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.filter-group {
+  display: inline-flex;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg-elevated);
+}
+
+.filter-btn {
+  padding: 9px 13px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.filter-btn + .filter-btn {
+  border-left: 1px solid var(--border);
+}
+
+.filter-btn.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.filter-btn:hover:not(.is-active) {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+/* Плоский список билетов */
+.ticket-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.ticket-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.12s ease;
+}
+
+.ticket-item:hover {
+  background: var(--bg-elevated);
+}
+
+.ticket-link {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 13px 6px;
+  color: var(--text);
+  text-decoration: none;
+  min-width: 0;
+}
+
+.ticket-item.is-learned .ticket-link {
+  color: var(--text-muted);
+}
+
+.ticket-num {
+  flex-shrink: 0;
+  width: 2.2em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.ticket-item.is-learned .ticket-num {
+  color: var(--text-muted);
+}
+
+.ticket-name {
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.ticket-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 6px 14px 4px;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.ticket-check-label input,
+.learned-toggle input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.empty-state {
+  margin: 28px 0;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Экран билета */
+.ticket-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 13px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav-btn:hover:not(:disabled),
+.nav-btn:focus-visible:not(:disabled) {
+  border-color: var(--accent-border);
+  color: var(--accent);
+  outline: none;
+}
+
+.nav-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.learned-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: 0.92rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ticket-header {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ticket-number {
+  margin-bottom: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.ticket-title {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.ticket-body {
+  font-size: 1rem;
+}
+
+.ticket-body h2 {
+  margin: 28px 0 12px;
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ticket-body h2:first-child {
+  margin-top: 0;
+}
+
+.ticket-body p {
+  margin: 0 0 12px;
+}
+
+.ticket-body p:last-child {
+  margin-bottom: 0;
+}
+
+.ticket-body ul,
+.ticket-body ol {
+  margin: 8px 0 14px;
+  padding-left: 22px;
+}
+
+.ticket-body li {
+  margin-bottom: 6px;
+}
+
+.ticket-body li:last-child {
+  margin-bottom: 0;
+}
+
+/* Смысловые блоки внутри билета */
+.block {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+.block-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.block-def {
+  border-left: 3px solid var(--accent);
+  background: var(--bg-elevated);
+}
+
+.block-def .block-label {
+  color: var(--accent);
+}
+
+.block-thm {
+  border-left: 3px solid var(--accent);
+  border-color: var(--border-strong);
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.block-thm .block-label {
+  color: var(--accent);
+}
+
+.block-example {
+  border-left: 2px dashed var(--border-strong);
+  background: var(--bg-subtle);
+}
+
+.block-note {
+  border-left: 3px solid var(--text-muted);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+}
+
+.block-note strong {
+  color: var(--text);
+}
+
+/* Сворачиваемые доказательства и выводы */
+details.proof {
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-subtle);
+}
+
+details.proof summary {
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--accent);
+  list-style: none;
+  user-select: none;
+}
+
+details.proof summary::-webkit-details-marker {
+  display: none;
+}
+
+details.proof summary::before {
+  content: "▸ ";
+  display: inline-block;
+  margin-right: 4px;
+}
+
+details.proof[open] summary::before {
+  content: "▾ ";
+}
+
+details.proof[open] summary {
+  border-bottom: 1px solid var(--border);
+}
+
+.proof-body {
+  padding: 14px 16px;
+}
+
+/* Формулы KaTeX */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px 0;
+  margin: 12px 0;
+}
+
+/* Иллюстрации SVG */
+.svg-wrap {
+  margin: 18px 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  text-align: center;
+}
+
+.svg-wrap svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.svg-caption {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.svg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.svg-grid .svg-wrap {
+  margin: 0;
+}
+
+/* Нижняя навигация */
+.ticket-bottomnav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+/* Мобильная адаптация */
+@media (max-width: 600px) {
+  .container {
+    padding: 18px 14px 48px;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  .filter-group {
+    width: 100%;
+  }
+
+  .section-tab {
+    flex: 1 1 0;
+    padding: 9px 8px;
+    text-align: center;
+  }
+
+  .sub-tabs {
+    display: flex;
+    width: 100%;
+  }
+
+  .sub-tab {
+    flex: 1 1 0;
+    text-align: center;
+  }
+
+  .filter-btn {
+    flex: 1 1 50%;
+    text-align: center;
+  }
+
+  .ticket-check-label span {
+    display: none;
+  }
+
+  .ticket-title {
+    font-size: 1.2rem;
+  }
+
+  .ticket-bottomnav .nav-btn {
+    flex: 1 1 50%;
+    justify-content: center;
+  }
+}

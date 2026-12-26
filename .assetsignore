@@ -1,0 +1,10 @@
+wrangler.jsonc
+AGENTS.md
+GEMINI.md
+.assetsignore
+.gitignore
+.agents/
+.git/
+node_modules/
+.wrangler/
+*.pdf

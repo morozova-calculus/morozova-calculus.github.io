@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Математический анализ — Билеты к экзамену</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <main id="list-screen">
+      <header class="page-header">
+        <div class="header-row">
+          <h1 class="site-title">Математический анализ</h1>
+          <div id="progress-counter" class="progress-counter" aria-live="polite">0 / 0</div>
+        </div>
+      </header>
+
+      <nav class="section-tabs" aria-label="Семестры">
+        <a href="#sem1" class="section-tab" data-sem="sem1">1 семестр</a>
+        <a href="#sem2" class="section-tab" data-sem="sem2">2 семестр</a>
+      </nav>
+
+      <section id="panel-sem1" class="tab-panel">
+        <nav class="sub-tabs" aria-label="Разделы 1 семестра">
+          <a href="#sem1" class="sub-tab" data-sem="sem1" data-sub="theory">Теория</a>
+          <a href="#sem1-practice" class="sub-tab" data-sem="sem1" data-sub="practice">Практика</a>
+        </nav>
+
+        <div id="sem1-theory" class="sub-panel">
+          <div id="resume-bar" class="resume-bar" hidden>
+            <a id="resume-link" class="resume-link" href="#"></a>
+          </div>
+
+          <div class="controls">
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Поиск по номеру, названию, терминам или тексту…"
+              autocomplete="off"
+              aria-label="Поиск по билетам"
+            >
+            <div class="filter-group" role="group" aria-label="Фильтр билетов">
+              <button type="button" class="filter-btn is-active" data-filter="all">Все</button>
+              <button type="button" class="filter-btn" data-filter="unlearned">Не выучено</button>
+            </div>
+          </div>
+
+          <ul id="ticket-list" class="ticket-list"></ul>
+          <p id="empty-state" class="empty-state" hidden>Ничего не найдено.</p>
+        </div>
+
+        <div id="sem1-practice" class="sub-panel" hidden>
+          <div class="placeholder">
+            <div class="placeholder-title">Практика — 1 семестр</div>
+            <p>Здесь будут практические задачи и разборы решений первого семестра.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-sem2" class="tab-panel" hidden>
+        <nav class="sub-tabs" aria-label="Разделы 2 семестра">
+          <a href="#sem2" class="sub-tab" data-sem="sem2" data-sub="theory">Теория</a>
+          <a href="#sem2-practice" class="sub-tab" data-sem="sem2" data-sub="practice">Практика</a>
+        </nav>
+
+        <div id="sem2-theory" class="sub-panel">
+          <div class="placeholder">
+            <div class="placeholder-title">2 семестр — Теория</div>
+            <p>Билеты второго семестра появятся здесь позже.</p>
+          </div>
+        </div>
+
+        <div id="sem2-practice" class="sub-panel" hidden>
+          <div class="placeholder">
+            <div class="placeholder-title">Практика — 2 семестр</div>
+            <p>Здесь будут практические задачи и разборы решений второго семестра.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <article id="ticket-screen" hidden>
+      <div class="ticket-topbar">
+        <a href="#" id="back-btn" class="nav-btn">← Назад к списку</a>
+        <label class="learned-toggle">
+          <input type="checkbox" id="ticket-learned-checkbox">
+          <span>Выучено</span>
+        </label>
+      </div>
+
+      <header class="ticket-header">
+        <div id="ticket-number" class="ticket-number"></div>
+        <h1 id="ticket-title" class="ticket-title"></h1>
+      </header>
+
+      <div id="ticket-body" class="ticket-body"></div>
+
+      <nav class="ticket-bottomnav" aria-label="Навигация по билетам">
+        <button type="button" id="prev-btn" class="nav-btn">← Предыдущий</button>
+        <button type="button" id="next-btn" class="nav-btn">Следующий →</button>
+      </nav>
+    </article>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="tickets/01-05.js"></script>
+  <script src="tickets/06-10.js"></script>
+  <script src="tickets/11-15.js"></script>
+  <script src="tickets/16-20.js"></script>
+  <script src="tickets/21-25.js"></script>
+  <script src="tickets/26-30.js"></script>
+  <script src="tickets/31-34.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
