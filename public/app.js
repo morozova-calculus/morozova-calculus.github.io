@@ -17,6 +17,11 @@
     return Number(a.id) - Number(b.id);
   });
 
+  var rawPracticeSem1 = Array.isArray(window.PRACTICE_SEM1) ? window.PRACTICE_SEM1.slice() : [];
+  var practiceSem1 = rawPracticeSem1.sort(function (a, b) {
+    return Number(a.id) - Number(b.id);
+  });
+
   function stripHtmlForSearch(html) {
     if (!html) return '';
     var withoutSvg = html.replace(/<svg[\s\S]*?<\/svg>/gi, ' ');
@@ -93,6 +98,7 @@
   var currentFilter = 'all';
   var currentQuery = '';
   var currentTicketId = null;
+  var currentPracticeSlug = null;
   var currentSem = 'sem1';
   var currentSub = 'theory';
   var SEMESTERS = ['sem1', 'sem2'];
@@ -111,12 +117,14 @@
 
   var listScreen = document.getElementById('list-screen');
   var ticketScreen = document.getElementById('ticket-screen');
+  var practiceScreen = document.getElementById('practice-screen');
   var progressCounter = document.getElementById('progress-counter');
   var resumeBar = document.getElementById('resume-bar');
   var resumeLink = document.getElementById('resume-link');
   var searchInput = document.getElementById('search-input');
   var filterButtons = document.querySelectorAll('.filter-btn');
   var ticketListEl = document.getElementById('ticket-list');
+  var practiceListEl = document.getElementById('practice-list');
   var emptyStateEl = document.getElementById('empty-state');
   var tabLinks = document.querySelectorAll('.section-tab');
   var subTabLinks = document.querySelectorAll('.sub-tab');
@@ -139,6 +147,12 @@
   var prevBtn = document.getElementById('prev-btn');
   var nextBtn = document.getElementById('next-btn');
 
+  var practiceNumberEl = document.getElementById('practice-number');
+  var practiceTitleEl = document.getElementById('practice-title');
+  var practiceBodyEl = document.getElementById('practice-body');
+  var practicePrevBtn = document.getElementById('practice-prev-btn');
+  var practiceNextBtn = document.getElementById('practice-next-btn');
+
   function getScrollY() {
     return window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
   }
@@ -146,6 +160,13 @@
   function findTicketIndexById(id) {
     for (var k = 0; k < tickets.length; k++) {
       if (Number(tickets[k].id) === Number(id)) return k;
+    }
+    return -1;
+  }
+
+  function findPracticeIndexBySlug(slug) {
+    for (var k = 0; k < practiceSem1.length; k++) {
+      if (practiceSem1[k].slug === slug) return k;
     }
     return -1;
   }
@@ -241,6 +262,42 @@
     updateResumeBar();
   }
 
+  function renderPracticeList() {
+    if (!practiceListEl) return;
+    practiceListEl.innerHTML = '';
+
+    for (var k = 0; k < practiceSem1.length; k++) {
+      var section = practiceSem1[k];
+
+      var li = document.createElement('li');
+      li.className = 'practice-item';
+
+      var link = document.createElement('a');
+      link.className = 'practice-link';
+      link.href = '#sem1-practice/' + section.slug;
+
+      var numSpan = document.createElement('span');
+      numSpan.className = 'practice-num';
+      numSpan.textContent = section.id + '.';
+
+      var nameSpan = document.createElement('span');
+      nameSpan.className = 'practice-name';
+      nameSpan.textContent = section.title;
+
+      var arrowSpan = document.createElement('span');
+      arrowSpan.className = 'practice-arrow';
+      arrowSpan.setAttribute('aria-hidden', 'true');
+      arrowSpan.textContent = '→';
+
+      link.appendChild(numSpan);
+      link.appendChild(nameSpan);
+      link.appendChild(arrowSpan);
+
+      li.appendChild(link);
+      practiceListEl.appendChild(li);
+    }
+  }
+
   function renderMath(element) {
     if (typeof window.renderMathInElement === 'function') {
       window.renderMathInElement(element, {
@@ -324,19 +381,24 @@
     sem = SEMESTERS.indexOf(sem) !== -1 ? sem : 'sem1';
     sub = SUB_TABS.indexOf(sub) !== -1 ? sub : 'theory';
     var isSem1Theory = sem === 'sem1' && sub === 'theory';
+    var isSem1Practice = sem === 'sem1' && sub === 'practice';
     var fromTicket = !isInitialized || !ticketScreen.hidden;
+    var fromDetail = fromTicket || !practiceScreen.hidden;
     var restore = fromTicket && isSem1Theory;
     var targetY = savedListScrollY;
     if (restore) isRestoringListScroll = true;
     currentTicketId = null;
+    currentPracticeSlug = null;
     ticketScreen.hidden = true;
+    practiceScreen.hidden = true;
     listScreen.hidden = false;
     setActiveView(sem, sub);
     if (isSem1Theory) renderList();
+    if (isSem1Practice) renderPracticeList();
     isInitialized = true;
     if (restore) {
       restoreListScroll(targetY);
-    } else if (fromTicket) {
+    } else if (fromDetail) {
       window.scrollTo(0, 0);
     }
   }
@@ -354,6 +416,7 @@
 
     var ticket = tickets[idx];
     currentTicketId = ticket.id;
+    currentPracticeSlug = null;
     lastTicketId = ticket.id;
     saveLastTicketId(ticket.id);
 
@@ -363,6 +426,7 @@
     ticketBodyEl.innerHTML = ticket.html;
 
     listScreen.hidden = true;
+    practiceScreen.hidden = true;
     ticketScreen.hidden = false;
     isInitialized = true;
 
@@ -387,10 +451,82 @@
     window.scrollTo(0, 0);
   }
 
+  function showPracticeScreen(slug) {
+    var idx = findPracticeIndexBySlug(slug);
+    if (idx === -1) {
+      showListScreen('sem1', 'practice');
+      return;
+    }
+
+    if (!listScreen.hidden && currentSem === 'sem1' && currentSub === 'theory' && !isRestoringListScroll) {
+      savedListScrollY = getScrollY();
+    }
+
+    var section = practiceSem1[idx];
+    currentTicketId = null;
+    currentPracticeSlug = section.slug;
+
+    practiceNumberEl.textContent = '1 семестр · Практика · Раздел ' + section.id;
+    practiceTitleEl.textContent = section.title;
+
+    if (section.html && section.html.trim()) {
+      practiceBodyEl.innerHTML = section.html;
+      renderMath(practiceBodyEl);
+    } else {
+      practiceBodyEl.innerHTML = '';
+      var placeholder = document.createElement('div');
+      placeholder.className = 'placeholder';
+
+      var placeholderTitle = document.createElement('div');
+      placeholderTitle.className = 'placeholder-title';
+      placeholderTitle.textContent = section.title;
+
+      var placeholderText = document.createElement('p');
+      placeholderText.textContent = 'Практические задачи и разборы решений по этой теме появятся здесь позже.';
+
+      placeholder.appendChild(placeholderTitle);
+      placeholder.appendChild(placeholderText);
+      practiceBodyEl.appendChild(placeholder);
+    }
+
+    listScreen.hidden = true;
+    ticketScreen.hidden = true;
+    practiceScreen.hidden = false;
+    isInitialized = true;
+
+    if (idx > 0) {
+      practicePrevBtn.disabled = false;
+      practicePrevBtn.setAttribute('data-target-slug', practiceSem1[idx - 1].slug);
+    } else {
+      practicePrevBtn.disabled = true;
+      practicePrevBtn.removeAttribute('data-target-slug');
+    }
+
+    if (idx < practiceSem1.length - 1) {
+      practiceNextBtn.disabled = false;
+      practiceNextBtn.setAttribute('data-target-slug', practiceSem1[idx + 1].slug);
+    } else {
+      practiceNextBtn.disabled = true;
+      practiceNextBtn.removeAttribute('data-target-slug');
+    }
+
+    window.scrollTo(0, 0);
+  }
+
   function parseRoute() {
     var hash = window.location.hash;
     var match = /^#ticket-(\d+)$/.exec(hash);
     if (match) return { type: 'ticket', id: Number(match[1]) };
+    var practiceMatch = /^#sem1-practice\/([^/]+)$/.exec(hash);
+    if (practiceMatch) {
+      var slug = practiceMatch[1];
+      try {
+        slug = decodeURIComponent(slug);
+      } catch (e) {
+        // leave as-is
+      }
+      return { type: 'practice', sem: 'sem1', slug: slug };
+    }
     if (Object.prototype.hasOwnProperty.call(HASH_ROUTES, hash)) {
       var target = HASH_ROUTES[hash];
       return { type: 'list', sem: target.sem, sub: target.sub };
@@ -403,8 +539,20 @@
     if (route.type === 'ticket') {
       if (isInitialized && currentTicketId === route.id && !ticketScreen.hidden) return;
       showTicketScreen(route.id);
+    } else if (route.type === 'practice') {
+      if (isInitialized && currentPracticeSlug === route.slug && !practiceScreen.hidden) return;
+      showPracticeScreen(route.slug);
     } else {
-      if (isInitialized && currentTicketId === null && !listScreen.hidden && currentSem === route.sem && currentSub === route.sub) return;
+      if (
+        isInitialized &&
+        currentTicketId === null &&
+        currentPracticeSlug === null &&
+        !listScreen.hidden &&
+        currentSem === route.sem &&
+        currentSub === route.sub
+      ) {
+        return;
+      }
       showListScreen(route.sem, route.sub);
     }
   }
@@ -485,6 +633,20 @@
     var targetId = nextBtn.getAttribute('data-target-id');
     if (targetId) {
       window.location.hash = '#ticket-' + targetId;
+    }
+  });
+
+  practicePrevBtn.addEventListener('click', function () {
+    var targetSlug = practicePrevBtn.getAttribute('data-target-slug');
+    if (targetSlug) {
+      window.location.hash = '#sem1-practice/' + targetSlug;
+    }
+  });
+
+  practiceNextBtn.addEventListener('click', function () {
+    var targetSlug = practiceNextBtn.getAttribute('data-target-slug');
+    if (targetSlug) {
+      window.location.hash = '#sem1-practice/' + targetSlug;
     }
   });
 

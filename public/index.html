@@ -53,10 +53,7 @@
         </div>
 
         <div id="sem1-practice" class="sub-panel" hidden>
-          <div class="placeholder">
-            <div class="placeholder-title">Практика — 1 семестр</div>
-            <p>Здесь будут практические задачи и разборы решений первого семестра.</p>
-          </div>
+          <ul id="practice-list" class="practice-list"></ul>
         </div>
       </section>
 
@@ -103,6 +100,24 @@
         <button type="button" id="next-btn" class="nav-btn">Следующий →</button>
       </nav>
     </article>
+
+    <article id="practice-screen" hidden>
+      <div class="ticket-topbar">
+        <a href="#sem1-practice" id="practice-back-btn" class="nav-btn">← К разделам практики</a>
+      </div>
+
+      <header class="ticket-header">
+        <div id="practice-number" class="ticket-number"></div>
+        <h1 id="practice-title" class="ticket-title"></h1>
+      </header>
+
+      <div id="practice-body" class="ticket-body practice-body"></div>
+
+      <nav class="ticket-bottomnav" aria-label="Навигация по разделам практики">
+        <button type="button" id="practice-prev-btn" class="nav-btn">← Предыдущий</button>
+        <button type="button" id="practice-next-btn" class="nav-btn">Следующий →</button>
+      </nav>
+    </article>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -114,6 +129,7 @@
   <script src="tickets/21-25.js"></script>
   <script src="tickets/26-30.js"></script>
   <script src="tickets/31-34.js"></script>
+  <script src="practice/sem1.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

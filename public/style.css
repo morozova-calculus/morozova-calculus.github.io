@@ -335,6 +335,65 @@ body {
   text-align: center;
 }
 
+/* Список подразделов практики */
+.practice-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.practice-item {
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.12s ease;
+}
+
+.practice-item:hover {
+  background: var(--bg-elevated);
+}
+
+.practice-link {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 8px;
+  color: var(--text);
+  text-decoration: none;
+  min-width: 0;
+}
+
+.practice-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+.practice-num {
+  flex-shrink: 0;
+  width: 2.2em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.practice-name {
+  flex: 1 1 auto;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.practice-arrow {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: color 0.12s ease, transform 0.12s ease;
+}
+
+.practice-link:hover .practice-arrow,
+.practice-link:focus-visible .practice-arrow {
+  color: var(--accent);
+  transform: translateX(2px);
+}
+
 /* Экран билета */
 .ticket-topbar {
   display: flex;
@@ -636,5 +695,9 @@ details.proof[open] summary {
   .ticket-bottomnav .nav-btn {
     flex: 1 1 50%;
     justify-content: center;
+  }
+
+  .practice-link {
+    padding: 13px 6px;
   }
 }
