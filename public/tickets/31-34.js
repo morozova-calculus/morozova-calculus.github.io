@@ -184,9 +184,9 @@ window.TICKETS.push({
           $$\ln(1 + x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \dots + (-1)^{n-1} \frac{x^n}{n} + (-1)^n \frac{x^{n+1}}{(n + 1)(1 + c)^{n+1}}.$$
         </li>
         <li><strong>Степенная функция $(1 + x)^\alpha$</strong> (при $x > -1$):
-          $$(1 + x)^\alpha = 1 + \frac{\alpha}{1!}x + \frac{\alpha(\alpha - 1)}{2!}x^2 + \dots + \frac{\alpha(\alpha - 1)\cdots(\alpha - n + 1)}{n!}x^n + R_n(x),$$
+          $$(1 + x)^\alpha = 1 + \frac{\alpha}{1!}x + \frac{\alpha(\alpha - 1)}{2!}x^2 + \dots + \frac{\alpha(\alpha - 1)\cdots(\alpha - n + 1)}{n!}x^n + r_n(x),$$
           где остаточный член в форме Лагранжа:
-          $$R_n(x) = \frac{\alpha(\alpha - 1)\cdots(\alpha - n)}{(n + 1)!}(1 + c)^{\alpha - n - 1}x^{n+1}.$$
+          $$r_n(x) = \frac{\alpha(\alpha - 1)\cdots(\alpha - n)}{(n + 1)!}(1 + c)^{\alpha - n - 1}x^{n+1}.$$
         </li>
       </ol>
     </div>
