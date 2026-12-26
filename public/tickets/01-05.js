@@ -3,7 +3,7 @@ window.TICKETS = window.TICKETS || [];
 window.TICKETS.push({
   id: 1,
   title: "Прямоугольная (декартова) система координат. Вывод формулы расстояния между точками на плоскости и деления отрезка в заданном отношении.",
-  keywords: "декартова система координат ось абсцисс ординат орты радиус-вектор расстояние между точками теорема Пифагора деление отрезка в заданном отношении теорема Фалеса середина отрезка",
+  keywords: "декартова система координат ось абсцисс ординат орты радиус-вектор расстояние между точками модуль вектора деление отрезка в заданном отношении коллинеарность векторов середина отрезка",
   html: String.raw`
     <div class="block block-def">
       <span class="block-label">Определение</span>
@@ -71,105 +71,68 @@ window.TICKETS.push({
       </ul>
     </div>
 
-    <div class="svg-wrap">
-      <svg viewBox="0 0 380 220" width="380" height="220" role="img" aria-label="Декартова система координат, расстояние между точками и деление отрезка">
-        <!-- Оси координат -->
-        <line x1="20" y1="180" x2="360" y2="180" stroke="var(--text-muted)" stroke-width="1.2"/>
-        <polygon points="360,180 352,176 352,184" fill="var(--text-muted)"/>
-        <line x1="50" y1="205" x2="50" y2="18" stroke="var(--text-muted)" stroke-width="1.2"/>
-        <polygon points="50,18 46,26 54,26" fill="var(--text-muted)"/>
-        <text x="355" y="198" fill="var(--text-muted)" font-size="13">x</text>
-        <text x="34" y="26" fill="var(--text-muted)" font-size="13">y</text>
-        <text x="36" y="196" fill="var(--text-muted)" font-size="13">O</text>
-
-        <!-- Орты i и j -->
-        <line x1="50" y1="180" x2="90" y2="180" stroke="var(--accent)" stroke-width="2"/>
-        <polygon points="90,180 83,176 83,184" fill="var(--accent)"/>
-        <text x="72" y="196" fill="var(--accent)" font-size="12">i</text>
-        <line x1="50" y1="180" x2="50" y2="140" stroke="var(--accent)" stroke-width="2"/>
-        <polygon points="50,140 46,147 54,147" fill="var(--accent)"/>
-        <text x="35" y="158" fill="var(--accent)" font-size="12">j</text>
-
-        <!-- Проекции на оси -->
-        <line x1="120" y1="140" x2="120" y2="180" stroke="var(--border-strong)" stroke-dasharray="4 3" stroke-width="1"/>
-        <line x1="50" y1="140" x2="120" y2="140" stroke="var(--border-strong)" stroke-dasharray="4 3" stroke-width="1"/>
-        <line x1="300" y1="50" x2="300" y2="180" stroke="var(--border-strong)" stroke-dasharray="4 3" stroke-width="1"/>
-        <line x1="50" y1="50" x2="300" y2="50" stroke="var(--border-strong)" stroke-dasharray="4 3" stroke-width="1"/>
-
-        <!-- Прямоугольный треугольник M1 K M2 -->
-        <line x1="120" y1="140" x2="300" y2="140" stroke="var(--text-muted)" stroke-width="1.3"/>
-        <line x1="300" y1="140" x2="300" y2="50" stroke="var(--text-muted)" stroke-width="1.3"/>
-        <polyline points="288,140 288,128 300,128" fill="none" stroke="var(--text-muted)" stroke-width="1"/>
-
-        <!-- Отрезок M1 M2 -->
-        <line x1="120" y1="140" x2="300" y2="50" stroke="var(--accent)" stroke-width="2"/>
-
-        <!-- Точки -->
-        <circle cx="120" cy="140" r="3.8" fill="var(--accent)"/>
-        <circle cx="300" cy="50" r="3.8" fill="var(--accent)"/>
-        <circle cx="192" cy="104" r="3.8" fill="var(--text)"/>
-        <circle cx="300" cy="140" r="2.8" fill="var(--text-muted)"/>
-
-        <!-- Подписи -->
-        <text x="115" y="130" text-anchor="end" fill="var(--text)" font-size="12">M₁(x₁; y₁)</text>
-        <text x="275" y="38" fill="var(--text)" font-size="12">M₂(x₂; y₂)</text>
-        <text x="172" y="92" fill="var(--text)" font-size="12">M₀(x₀; y₀)</text>
-        <text x="307" y="145" fill="var(--text-muted)" font-size="12">K</text>
-        <text x="195" y="156" fill="var(--text-muted)" font-size="12">|x₂ − x₁|</text>
-        <text x="308" y="100" fill="var(--text-muted)" font-size="12">|y₂ − y₁|</text>
-        <text x="115" y="196" fill="var(--text-muted)" font-size="11">x₁</text>
-        <text x="295" y="196" fill="var(--text-muted)" font-size="11">x₂</text>
-        <text x="28" y="143" fill="var(--text-muted)" font-size="11">y₁</text>
-        <text x="28" y="54" fill="var(--text-muted)" font-size="11">y₂</text>
-      </svg>
-      <div class="svg-caption">Прямоугольный треугольник $M_1KM_2$ и точка деления $M_0$ на отрезке $M_1M_2$</div>
-    </div>
-
     <h2>Расстояние между двумя точками</h2>
     <div class="block block-thm">
       <span class="block-label">Формула расстояния</span>
-      $$d = |M_1M_2| = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}.$$
+      <p>Для точек $M_1(x_1; y_1)$ и $M_2(x_2; y_2)$ расстояние $d_{M_1M_2}$ равно модулю вектора $\overrightarrow{M_1M_2}\{x_2 - x_1;\; y_2 - y_1\}$:</p>
+      $$d_{M_1M_2} = |\overrightarrow{M_1M_2}| = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}.$$
     </div>
 
     <details class="proof">
       <summary>Вывод формулы расстояния между двумя точками</summary>
       <div class="proof-body">
-        <p>Пусть на плоскости даны точки $M_1(x_1; y_1)$ и $M_2(x_2; y_2)$. Опустим из них перпендикуляры на оси координат и построим прямоугольный треугольник $M_1KM_2$ с катетами, параллельными осям $Ox$ и $Oy$.</p>
-        <p>Длины катетов равны $|x_2 - x_1|$ и $|y_2 - y_1|$. По теореме Пифагора расстояние $d = |M_1M_2|$ равно длине гипотенузы (модулю вектора $\overrightarrow{M_1M_2}$):</p>
-        $$d^2 = |x_2 - x_1|^2 + |y_2 - y_1|^2 = (x_2 - x_1)^2 + (y_2 - y_1)^2,$$
-        $$d = |M_1M_2| = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}.$$
+        <p>Пусть на плоскости даны точки $M_1(x_1; y_1)$ и $M_2(x_2; y_2)$. Составим вектор $\overrightarrow{M_1M_2}$ и запишем его координаты:</p>
+        $$\overrightarrow{M_1M_2}\{x_2 - x_1;\; y_2 - y_1\}.$$
+        <p>Расстояние между точками $M_1$ и $M_2$ совпадает с длиной (модулем) вектора $\overrightarrow{M_1M_2}$:</p>
+        $$d_{M_1M_2} = |\overrightarrow{M_1M_2}| = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}.$$
       </div>
     </details>
 
     <h2>Деление отрезка в заданном отношении</h2>
     <div class="block block-thm">
       <span class="block-label">Формулы координат точки деления</span>
-      <p>Если точка $M_0(x_0; y_0)$ лежит на отрезке $M_1M_2$ и делит его в отношении $\lambda > 0$, то есть $\dfrac{|M_1M_0|}{|M_0M_2|} = \lambda$, то:</p>
-      $$x_0 = \frac{x_1 + \lambda x_2}{1 + \lambda}, \qquad y_0 = \frac{y_1 + \lambda y_2}{1 + \lambda}.$$
+      <p>Если точка $M(x; y)$ лежит на отрезке $M_1M_2$ и делит его в отношении $\lambda = \dfrac{|\overrightarrow{M_1M}|}{|\overrightarrow{MM_2}|}$, то её координаты находятся по формулам:</p>
+      $$x = \frac{x_1 + \lambda x_2}{1 + \lambda}, \qquad y = \frac{y_1 + \lambda y_2}{1 + \lambda}.$$
+    </div>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 280 120" width="280" height="120" role="img" aria-label="Деление направленного отрезка M1M2 точкой M">
+        <!-- Направленный отрезок M1M2 -->
+        <line x1="56" y1="92" x2="224" y2="28" stroke="var(--accent)" stroke-width="2.2"/>
+        <polygon points="224,28 214,27 217,35" fill="var(--accent)"/>
+
+        <!-- Точки M1, M, M2 -->
+        <circle cx="56" cy="92" r="3.6" fill="var(--accent)"/>
+        <circle cx="126" cy="65.3" r="3.6" fill="var(--text)"/>
+        <circle cx="224" cy="28" r="3.6" fill="var(--accent)"/>
+
+        <!-- Подписи -->
+        <text x="42" y="110" fill="var(--text)" font-size="13">M₁(x₁; y₁)</text>
+        <text x="122" y="86" fill="var(--text)" font-size="13">M(x; y)</text>
+        <text x="202" y="20" fill="var(--text)" font-size="13">M₂(x₂; y₂)</text>
+      </svg>
+      <div class="svg-caption">Деление отрезка $M_1M_2$ точкой $M$ в отношении $\lambda = \dfrac{|\overrightarrow{M_1M}|}{|\overrightarrow{MM_2}|}$</div>
     </div>
 
     <details class="proof">
       <summary>Вывод формулы деления отрезка в заданном отношении</summary>
       <div class="proof-body">
-        <p>Пусть точка $M_0(x_0; y_0)$ лежит на отрезке $M_1M_2$ и делит его в заданном отношении $\lambda > 0$, то есть</p>
-        $$\frac{|M_1M_0|}{|M_0M_2|} = \lambda.$$
-        <p>Так как векторы $\overrightarrow{M_1M_0}\{x_0 - x_1;\; y_0 - y_1\}$ и $\overrightarrow{M_0M_2}\{x_2 - x_0;\; y_2 - y_0\}$ сонаправлены, выполняется векторное равенство $\overrightarrow{M_1M_0} = \lambda\overrightarrow{M_0M_2}$ (из теоремы Фалеса о пропорциональных отрезках на проекциях следует то же самое).</p>
-        <p>Записывая это равенство в координатах, получаем:</p>
-        $$x_0 - x_1 = \lambda(x_2 - x_0), \qquad y_0 - y_1 = \lambda(y_2 - y_0).$$
-        <p>Раскрываем скобки в правых частях:</p>
-        $$x_0 - x_1 = \lambda x_2 - \lambda x_0, \qquad y_0 - y_1 = \lambda y_2 - \lambda y_0.$$
-        <p>Переносим слагаемые с $x_0$ и $y_0$ в левую часть, а $-x_1$ и $-y_1$ в правую:</p>
-        $$x_0 + \lambda x_0 = x_1 + \lambda x_2, \qquad y_0 + \lambda y_0 = y_1 + \lambda y_2,$$
-        $$x_0(1 + \lambda) = x_1 + \lambda x_2, \qquad y_0(1 + \lambda) = y_1 + \lambda y_2.$$
-        <p>Так как $\lambda > 0$, то $1 + \lambda \ne 0$. Делим обе части каждого равенства на $1 + \lambda$ и получаем искомые формулы координат точки деления:</p>
-        $$x_0 = \frac{x_1 + \lambda x_2}{1 + \lambda}, \qquad y_0 = \frac{y_1 + \lambda y_2}{1 + \lambda}.$$
+        <p>Пусть точка $M(x; y)$ лежит на отрезке $M_1M_2$ и делит его в отношении</p>
+        $$\lambda = \frac{|\overrightarrow{M_1M}|}{|\overrightarrow{MM_2}|}.$$
+        <p>Запишем координаты векторов $\overrightarrow{M_1M}$ и $\overrightarrow{MM_2}$:</p>
+        $$\overrightarrow{M_1M}\{x - x_1;\; y - y_1\}, \qquad \overrightarrow{MM_2}\{x_2 - x;\; y_2 - y\}.$$
+        <p>Так как векторы коллинеарны и сонаправлены ($\overrightarrow{M_1M} \parallel \overrightarrow{MM_2}$), выполняется векторное равенство:</p>
+        $$\overrightarrow{M_1M} = \lambda\overrightarrow{MM_2} \implies \begin{cases} x - x_1 = \lambda(x_2 - x), \\ y - y_1 = \lambda(y_2 - y). \end{cases}$$
+        <p>Выразим $x$ и $y$ из уравнений системы:</p>
+        $$x - x_1 = \lambda x_2 - \lambda x \implies x(1 + \lambda) = x_1 + \lambda x_2 \implies x = \frac{x_1 + \lambda x_2}{1 + \lambda},$$
+        $$y - y_1 = \lambda y_2 - \lambda y \implies y(1 + \lambda) = y_1 + \lambda y_2 \implies y = \frac{y_1 + \lambda y_2}{1 + \lambda}.$$
       </div>
     </details>
 
     <div class="block block-example">
       <span class="block-label">Частный случай (середина отрезка)</span>
-      <p>При $\lambda = 1$ точка $M_0$ является серединой отрезка $M_1M_2$, и её координаты равны:</p>
-      $$x_0 = \frac{x_1 + x_2}{2}, \qquad y_0 = \frac{y_1 + y_2}{2}.$$
+      <p>Если $M$ — середина отрезка $M_1M_2$, то $|\overrightarrow{M_1M}| = |\overrightarrow{MM_2}| \implies \lambda = 1$, и её координаты равны:</p>
+      $$x = \frac{x_1 + x_2}{2}, \qquad y = \frac{y_1 + y_2}{2}.$$
     </div>
   `
 });
