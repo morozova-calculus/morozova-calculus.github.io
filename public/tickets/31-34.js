@@ -146,17 +146,17 @@ window.TICKETS.push({
     <div class="block block-thm">
       <span class="block-label">Формула Тейлора</span>
       <p>Если функция $f(x)$ имеет в окрестности точки $a$ производные до $(n + 1)$-го порядка включительно, то:</p>
-      $$f(x) = f(a) + \frac{f'(a)}{1!}(x - a) + \frac{f''(a)}{2!}(x - a)^2 + \dots + \frac{f^{(n)}(a)}{n!}(x - a)^n + R_n(x).$$
+      $$f(x) = f(a) + \frac{f'(a)}{1!}(x - a) + \frac{f''(a)}{2!}(x - a)^2 + \dots + \frac{f^{(n)}(a)}{n!}(x - a)^n + r_n(x).$$
     </div>
 
     <div class="block block-thm">
       <span class="block-label">Остаточный член в форме Лагранжа</span>
-      $$R_n(x) = \frac{f^{(n+1)}(\xi)}{(n + 1)!}(x - a)^{n+1}, \qquad \xi = a + \theta(x - a), \quad 0 < \theta < 1.$$
+      $$r_n(x) = \frac{f^{(n+1)}(c)}{(n + 1)!}(x - a)^{n+1}, \qquad c = a + \theta(x - a), \quad 0 < \theta < 1.$$
     </div>
 
     <div class="block block-note">
       <span class="block-label">Остаточный член в форме Пеано</span>
-      $$R_n(x) = o\bigl((x - a)^n\bigr) \qquad \text{при } x \to a.$$
+      $$r_n(x) = o\bigl((x - a)^n\bigr) \qquad \text{при } x \to a.$$
     </div>
   `
 });
