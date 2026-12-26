@@ -166,27 +166,27 @@ window.TICKETS.push({
   title: "Формулы Маклорена основных элементарных функций.",
   keywords: "формулы Маклорена основные элементарные функции разложение по степеням x экспонента e^x синус sin x косинус cos x логарифм ln(1+x) степенная бином (1+x)^alpha остаточный член в форме Лагранжа",
   html: String.raw`
-    <p><strong>Формула Маклорена</strong> — частный случай формулы Тейлора при $a = 0$ (в остаточном члене в форме Лагранжа $\xi = \theta x$, $0 < \theta < 1$).</p>
+    <p><strong>Формула Маклорена</strong> — частный случай формулы Тейлора при $a = 0$ (в остаточном члене в форме Лагранжа $c = \theta x$, $0 < \theta < 1$).</p>
 
     <div class="block block-thm">
       <span class="block-label">Основные разложения по формуле Маклорена</span>
       <ol>
         <li><strong>Экспонента $e^x$:</strong>
-          $$e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots + \frac{x^n}{n!} + \frac{e^\xi}{(n + 1)!}x^{n+1}.$$
+          $$e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots + \frac{x^n}{n!} + \frac{e^c}{(n + 1)!}x^{n+1}.$$
         </li>
         <li><strong>Синус $\sin x$:</strong>
-          $$\sin x = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \dots + (-1)^m \frac{x^{2m+1}}{(2m + 1)!} + (-1)^{m+1} \frac{\cos\xi}{(2m + 3)!}x^{2m+3}.$$
+          $$\sin x = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \dots + (-1)^m \frac{x^{2m+1}}{(2m + 1)!} + (-1)^{m+1} \frac{\cos c}{(2m + 3)!}x^{2m+3}.$$
         </li>
         <li><strong>Косинус $\cos x$:</strong>
-          $$\cos x = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \dots + (-1)^m \frac{x^{2m}}{(2m)!} + (-1)^{m+1} \frac{\cos\xi}{(2m + 2)!}x^{2m+2}.$$
+          $$\cos x = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \dots + (-1)^m \frac{x^{2m}}{(2m)!} + (-1)^{m+1} \frac{\cos c}{(2m + 2)!}x^{2m+2}.$$
         </li>
         <li><strong>Натуральный логарифм $\ln(1 + x)$</strong> (при $x > -1$):
-          $$\ln(1 + x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \dots + (-1)^{n-1} \frac{x^n}{n} + (-1)^n \frac{x^{n+1}}{(n + 1)(1 + \xi)^{n+1}}.$$
+          $$\ln(1 + x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \dots + (-1)^{n-1} \frac{x^n}{n} + (-1)^n \frac{x^{n+1}}{(n + 1)(1 + c)^{n+1}}.$$
         </li>
         <li><strong>Степенная функция $(1 + x)^\alpha$</strong> (при $x > -1$):
           $$(1 + x)^\alpha = 1 + \frac{\alpha}{1!}x + \frac{\alpha(\alpha - 1)}{2!}x^2 + \dots + \frac{\alpha(\alpha - 1)\cdots(\alpha - n + 1)}{n!}x^n + R_n(x),$$
           где остаточный член в форме Лагранжа:
-          $$R_n(x) = \frac{\alpha(\alpha - 1)\cdots(\alpha - n)}{(n + 1)!}(1 + \xi)^{\alpha - n - 1}x^{n+1}.$$
+          $$R_n(x) = \frac{\alpha(\alpha - 1)\cdots(\alpha - n)}{(n + 1)!}(1 + c)^{\alpha - n - 1}x^{n+1}.$$
         </li>
       </ol>
     </div>
