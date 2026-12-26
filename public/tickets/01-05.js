@@ -15,6 +15,61 @@ window.TICKETS.push({
     $$\overrightarrow{OM} = x\vec{i} + y\vec{j}.$$
     <p>Если заданы точки $M_1(x_1; y_1)$ и $M_2(x_2; y_2)$, то вектор $\overrightarrow{M_1M_2}$ имеет координаты $\{x_2 - x_1;\; y_2 - y_1\}$.</p>
 
+    <h2>Разложение вектора по ортам и его координаты</h2>
+    <p>Произвольный вектор $\vec{a}$ совместим с началом координат: $\vec{a} = \overrightarrow{OA}$. Опустим из точки $A$ перпендикуляры на оси $Ox$ и $Oy$, получив точки $A_1$ и $A_2$. Вектор раскладывается на составляющие по осям:</p>
+    $$\vec{a} = \overrightarrow{OA} = \overrightarrow{OA_1} + \overrightarrow{OA_2} = \operatorname{сост}_{Ox}\vec{a} + \operatorname{сост}_{Oy}\vec{a} = x_a\vec{i} + y_a\vec{j},$$
+    <p>где $x_a = \operatorname{пр}_{Ox}\vec{a}$ и $y_a = \operatorname{пр}_{Oy}\vec{a}$ — проекции вектора $\vec{a}$ на оси координат.</p>
+    <p>Запись $\vec{a}\{x_a; y_a\} = \overrightarrow{OA}$ задаёт координаты вектора, а $A(x_a; y_a)$ — координаты точки.</p>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="Разложение вектора a по ортам i и j">
+        <!-- Оси -->
+        <line x1="28" y1="168" x2="292" y2="168" stroke="var(--text-muted)" stroke-width="1.2"/>
+        <polygon points="292,168 284,164 284,172" fill="var(--text-muted)"/>
+        <line x1="64" y1="186" x2="64" y2="18" stroke="var(--text-muted)" stroke-width="1.2"/>
+        <polygon points="64,18 60,26 68,26" fill="var(--text-muted)"/>
+        <text x="286" y="185" fill="var(--text-muted)" font-size="13">x</text>
+        <text x="49" y="25" fill="var(--text-muted)" font-size="13">y</text>
+        <text x="49" y="184" fill="var(--text-muted)" font-size="13">O</text>
+
+        <!-- Проекции точки A -->
+        <line x1="204" y1="58" x2="204" y2="168" stroke="var(--border-strong)" stroke-dasharray="4 3" stroke-width="1.1"/>
+        <line x1="64" y1="58" x2="204" y2="58" stroke="var(--border-strong)" stroke-dasharray="4 3" stroke-width="1.1"/>
+
+        <!-- Орты i и j -->
+        <line x1="64" y1="168" x2="108" y2="168" stroke="var(--text)" stroke-width="2"/>
+        <polygon points="108,168 100,164 100,172" fill="var(--text)"/>
+        <text x="86" y="185" fill="var(--text)" font-size="12">i</text>
+        <line x1="64" y1="168" x2="64" y2="124" stroke="var(--text)" stroke-width="2"/>
+        <polygon points="64,124 60,132 68,132" fill="var(--text)"/>
+        <text x="48" y="148" fill="var(--text)" font-size="12">j</text>
+
+        <!-- Вектор a = OA -->
+        <line x1="64" y1="168" x2="204" y2="58" stroke="var(--accent)" stroke-width="2.2"/>
+        <polygon points="204,58 195,60 200,66" fill="var(--accent)"/>
+        <text x="128" y="103" fill="var(--accent)" font-size="13">a</text>
+
+        <!-- Точки -->
+        <circle cx="204" cy="58" r="3.4" fill="var(--accent)"/>
+        <circle cx="204" cy="168" r="2.6" fill="var(--text-muted)"/>
+        <circle cx="64" cy="58" r="2.6" fill="var(--text-muted)"/>
+
+        <!-- Подписи -->
+        <text x="210" y="54" fill="var(--text)" font-size="12">A(xₐ; yₐ)</text>
+        <text x="196" y="185" fill="var(--text-muted)" font-size="12">A₁</text>
+        <text x="42" y="62" fill="var(--text-muted)" font-size="12">A₂</text>
+      </svg>
+      <div class="svg-caption">Разложение вектора $\vec{a} = \overrightarrow{OA} = \overrightarrow{OA_1} + \overrightarrow{OA_2} = x_a\vec{i} + y_a\vec{j}$</div>
+    </div>
+
+    <div class="block block-note">
+      <span class="block-label">Свойства координат вектора</span>
+      <ul>
+        <li>Существует <strong>взаимно однозначное соответствие</strong> между упорядоченной парой чисел $(x_a; y_a)$ и вектором на плоскости.</li>
+        <li><strong>Равные векторы имеют равные координаты.</strong></li>
+      </ul>
+    </div>
+
     <div class="svg-wrap">
       <svg viewBox="0 0 380 220" width="380" height="220" role="img" aria-label="Декартова система координат, расстояние между точками и деление отрезка">
         <!-- Оси координат -->
