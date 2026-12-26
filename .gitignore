@@ -1,3 +1,5 @@
 *.pdf
+*.djvu
+notes_raw/
 .DS_Store
 Thumbs.db
