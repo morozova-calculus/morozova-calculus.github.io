@@ -134,9 +134,7 @@
   };
   var subPanels = {
     'sem1-theory': document.getElementById('sem1-theory'),
-    'sem1-practice': document.getElementById('sem1-practice'),
-    'sem2-theory': document.getElementById('sem2-theory'),
-    'sem2-practice': document.getElementById('sem2-practice')
+    'sem1-practice': document.getElementById('sem1-practice')
   };
 
   var backBtn = document.getElementById('back-btn');
