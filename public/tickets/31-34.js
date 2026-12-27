@@ -151,7 +151,7 @@ window.TICKETS.push({
 
     <div class="block block-thm">
       <span class="block-label">Остаточный член в форме Лагранжа</span>
-      $$r_n(x) = \frac{f^{(n+1)}(c)}{(n + 1)!}(x - a)^{n+1}, \qquad c = a + \theta(x - a), \quad 0 < \theta < 1.$$
+      $$r_n(x) = \frac{f^{(n+1)}(c)}{(n + 1)!}(x - a)^{n+1}, \qquad c = a + \varphi(x - a), \quad 0 < \varphi < 1.$$
     </div>
 
     <div class="block block-note">
@@ -166,7 +166,7 @@ window.TICKETS.push({
   title: "Формулы Маклорена основных элементарных функций.",
   keywords: "формулы Маклорена основные элементарные функции разложение по степеням x экспонента e^x синус sin x косинус cos x логарифм ln(1+x) степенная бином (1+x)^alpha остаточный член в форме Лагранжа",
   html: String.raw`
-    <p><strong>Формула Маклорена</strong> — частный случай формулы Тейлора при $a = 0$ (в остаточном члене в форме Лагранжа $c = \theta x$, $0 < \theta < 1$).</p>
+    <p><strong>Формула Маклорена</strong> — частный случай формулы Тейлора при $a = 0$ (в остаточном члене в форме Лагранжа $c = \varphi x$, $0 < \varphi < 1$).</p>
 
     <div class="block block-thm">
       <span class="block-label">Основные разложения по формуле Маклорена</span>
